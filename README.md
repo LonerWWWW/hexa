@@ -14,7 +14,7 @@ If Windows SmartScreen says it protected your PC: click **More info**, then **Ru
 
 - **Crosshair:** click-through overlay with shapes, colours, animations (pulse, spin, glow, spread while shooting), or your own picture or GIF. Ctrl + Alt + X.
 - **Clips:** keeps the last 15 s to 5 min of your game on your graphics card and saves it as an MP4 with Ctrl + Alt + C. 30 to 240 fps.
-- **PC tweaks:** 17 well-known Windows settings for gaming. Each saves the old value, so Undo puts it back exactly.
+- **Optimize:** over 40 reversible Windows, network and privacy settings, one-click presets, debloat, startup apps and BIOS checks. Each saves the old value, so Undo puts it back exactly.
 - **Memory cleaner:** frees RAM held by background apps, automatically when use passes your limit.
 - **Lighting:** 24 RGB effects for your motherboard and the fans and strips on it. MSI Mystic Light boards work directly, no extra app; other brands through OpenRGB.
 - **Live wallpaper:** animated scenes, videos or pictures, a different one per screen; pauses during fullscreen games.
