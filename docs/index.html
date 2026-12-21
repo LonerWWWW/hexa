@@ -193,7 +193,7 @@ footer .logo svg{width:26px;height:26px}
         <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe">Download for Windows</a>
         <a class="btn" href="#features">See what it does</a>
       </div>
-      <small>Free · Version 0.5 · Windows 10 and 11 (64-bit) · 67 MB</small>
+      <small>Free · Version 0.5 · <span class="dlcount" hidden></span> Windows 10 and 11 (64-bit) · 67 MB</small>
     </div>
     <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/wallpaper.jpg" width="1264" height="761" alt="Hexa's Live wallpaper page: two screens, a library of animated scenes such as Aurora, Starfield, Neon rain and Synthwave, and properties like speed, brightness and colour tint."></div>
   </div>
@@ -366,6 +366,7 @@ footer .logo svg{width:26px;height:26px}
     <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe" style="min-height:56px;padding:0 34px;font-size:17px">Download HexaSetup.exe</a>
     <div class="req">
       <span><b>Version</b> 0.5</span>
+      <span class="dlwrap" hidden><b>Downloads</b> <span class="dlnum"></span></span>
       <span><b>Size</b> 67 MB</span>
       <span><b>Windows</b> 10 or 11, 64-bit</span>
       <span><b>Clips</b> NVIDIA, AMD or Intel graphics</span>
@@ -438,6 +439,25 @@ footer .logo svg{width:26px;height:26px}
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.n); });
   show("Classic");
 }
+
+// Download counter: GitHub counts every HexaSetup.exe download; add them up across all releases.
+(async () => {
+  const show = n => {
+    const t = n.toLocaleString("en-US");
+    document.querySelectorAll(".dlcount").forEach(e => { e.textContent = `${t} download${n === 1 ? "" : "s"} ·`; e.hidden = false; });
+    document.querySelectorAll(".dlnum").forEach(e => e.textContent = t);
+    document.querySelectorAll(".dlwrap").forEach(e => e.hidden = false);
+  };
+  try {
+    const cached = JSON.parse(sessionStorage.getItem("hexaDl") || "null");
+    if (cached && Date.now() - cached.t < 600000) return show(cached.n);
+    const r = await fetch("https://api.github.com/repos/LonerWWWW/hexa/releases?per_page=100");
+    if (!r.ok) return;
+    const n = (await r.json()).flatMap(x => x.assets).filter(a => /\.exe$/i.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+    sessionStorage.setItem("hexaDl", JSON.stringify({ n, t: Date.now() }));
+    if (n > 0) show(n);
+  } catch (e) { /* counter stays hidden */ }
+})();
 </script>
 </body>
 </html>
