@@ -1,6 +1,6 @@
 # Hexa
 
-All-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, live wallpapers, safe PC tweaks, memory cleaner, PC specs, custom cursors, security and VPN controls. Free, no account.
+All-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, RGB lighting, live wallpapers, safe PC tweaks, memory cleaner, PC specs, custom cursors, security and VPN controls. Free, no account.
 
 ## Download
 
@@ -16,6 +16,7 @@ If Windows SmartScreen says it protected your PC: click **More info**, then **Ru
 - **Clips:** keeps the last 15 s to 5 min of your game on your graphics card and saves it as an MP4 with Ctrl + Alt + C. 30 to 240 fps.
 - **PC tweaks:** 17 well-known Windows settings for gaming. Each saves the old value, so Undo puts it back exactly.
 - **Memory cleaner:** frees RAM held by background apps, automatically when use passes your limit.
+- **Lighting:** 24 RGB effects for your motherboard and the fans and strips on it. MSI Mystic Light boards work directly, no extra app; other brands through OpenRGB.
 - **Live wallpaper:** animated scenes, videos or pictures, a different one per screen; pauses during fullscreen games.
 - **PC specs:** live CPU, GPU, temperature, RAM and VRAM gauges and every part in your PC.
 - **Cursors and themes:** six cursor packs or your own, eight app themes.

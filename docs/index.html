@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hexa gaming toolkit</title>
-<meta name="claude:search" content="Website for Hexa, a free all-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, live wallpapers, safe PC optimization, memory cleaner, PC specs, custom cursors, security and VPN controls. Dark landing page with real app screenshots, feature sections, download button and FAQ. Like a product site for a PC gaming utility.">
+<meta name="claude:search" content="Website for Hexa, a free all-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, RGB lighting for fans and motherboard, live wallpapers, safe PC optimization, memory cleaner, PC specs, custom cursors, security and VPN controls. Dark landing page with real app screenshots, feature sections, download button and FAQ. Like a product site for a PC gaming utility.">
 <meta name="description" content="Hexa is a free all-in-one gaming toolkit for Windows: crosshair overlay, 240 fps clips, live wallpapers, safe PC optimization and more in one app.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpolygon points='19,8 28.5,13.5 28.5,24.5 19,30 9.5,24.5 9.5,13.5' fill='%2300b3ff'/%3E%3Cpolygon points='19,12.5 24.6,15.75 24.6,22.25 19,25.5 13.4,22.25 13.4,15.75' fill='%230b0e13'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,6 +155,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer .logo{font-size:17px}
 footer .logo svg{width:26px;height:26px}
 
+.rig{display:flex;flex-direction:column;align-items:center;gap:26px;padding:34px 10px;background:#0d1117;border:1px solid var(--line);border-radius:18px}
+.fans{display:flex;gap:clamp(12px,3vw,26px)}
+.fan{width:clamp(78px,12vw,124px);aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(from 0deg,#ff2d55,#ffb000,#3dff6e,#00c6ff,#7a5cff,#ff2d55);animation:spin 4s linear infinite;box-shadow:0 0 34px -6px #00c6ffaa}
+.fan i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#1b222d 0 18%,#0d1117 19% 100%)}
+.fan:nth-child(2){animation-delay:-1.3s}.fan:nth-child(3){animation-delay:-2.6s}
+.strip{width:min(100%,430px);height:10px;border-radius:6px;background:linear-gradient(90deg,#ff2d55,#ffb000,#3dff6e,#00c6ff,#7a5cff,#ff2d55,#ffb000);background-size:200% 100%;animation:slide 3s linear infinite;box-shadow:0 0 22px -4px #7a5cff}
+.rig small{color:var(--muted);font-size:14px}
+@keyframes slide{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero .shot{transform:none}}
 </style>
 </head>
@@ -180,12 +188,12 @@ footer .logo svg{width:26px;height:26px}
   <div class="wrap">
     <div>
       <h1>Your whole gaming setup, in one app.</h1>
-      <p class="lead">Hexa puts a custom crosshair, 240 fps clips, live wallpapers, safe Windows tweaks and a memory cleaner in one dark, fast app for Windows. Every change can be undone.</p>
+      <p class="lead">Hexa puts a custom crosshair, 240 fps clips, RGB lighting, live wallpapers, safe Windows tweaks and a memory cleaner in one dark, fast app for Windows. Every change can be undone.</p>
       <div class="cta">
         <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe">Download for Windows</a>
         <a class="btn" href="#features">See what it does</a>
       </div>
-      <small>Free · Version 0.4 · Windows 10 and 11 (64-bit) · 67 MB</small>
+      <small>Free · Version 0.5 · Windows 10 and 11 (64-bit) · 67 MB</small>
     </div>
     <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/wallpaper.jpg" width="1264" height="761" alt="Hexa's Live wallpaper page: two screens, a library of animated scenes such as Aurora, Starfield, Neon rain and Synthwave, and properties like speed, brightness and colour tint."></div>
   </div>
@@ -307,6 +315,28 @@ footer .logo svg{width:26px;height:26px}
   </div>
 </section>
 
+<section class="band feature flip" id="lighting">
+  <div class="wrap">
+    <div class="text">
+      <span class="kicker">Lighting</span>
+      <h2>RGB for your fans and motherboard. No extra app.</h2>
+      <p>24 effects for your motherboard and the fans and LED strips plugged into it. Hexa talks to MSI Mystic Light boards directly over USB: no MSI Center, no OpenRGB, no driver.</p>
+      <ul class="ticks">
+        <li>Rainbow wave, breathing, comet, fire, lava, aurora, music pulse and more</li>
+        <li>Pick two colours, speed and brightness, with a live preview</li>
+        <li>15 effects run on the motherboard itself, so they keep going when Hexa is closed</li>
+        <li>Saves your board's own lighting first: one click puts it back</li>
+        <li>Other brands (Corsair, ASUS, Gigabyte, RAM, graphics cards) through free OpenRGB, if you want</li>
+      </ul>
+    </div>
+    <div class="rig" role="img" aria-label="Three fans with rainbow rings and an LED strip below them, all lit by Hexa's Rainbow wave effect.">
+      <div class="fans"><div class="fan"><i></i></div><div class="fan"><i></i></div><div class="fan"><i></i></div></div>
+      <div class="strip"></div>
+      <small>Rainbow wave · speed 50 · brightness 100</small>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="more">
   <div class="wrap">
     <h2>And the rest of your toolbox.</h2>
@@ -335,7 +365,7 @@ footer .logo svg{width:26px;height:26px}
     <p class="lead">One installer, no account. Hexa installs just for you, with no admin rights needed, and updates in place.</p>
     <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe" style="min-height:56px;padding:0 34px;font-size:17px">Download HexaSetup.exe</a>
     <div class="req">
-      <span><b>Version</b> 0.4</span>
+      <span><b>Version</b> 0.5</span>
       <span><b>Size</b> 67 MB</span>
       <span><b>Windows</b> 10 or 11, 64-bit</span>
       <span><b>Clips</b> NVIDIA, AMD or Intel graphics</span>
@@ -353,6 +383,7 @@ footer .logo svg{width:26px;height:26px}
     <details><summary>Will the tweaks break my PC?</summary><p>Every tweak saves the old value first and has an Undo button. Hexa can also make a Windows restore point before you start.</p></details>
     <details><summary>Does clipping slow my games down?</summary><p>Recording runs on your graphics card's video encoder, not the part that draws your game. In our test on an RTX 3050, recording at 240 fps used about 8% of one CPU core.</p></details>
     <details><summary>Will 240 fps clips look smoother?</summary><p>Only on a 144 or 240 Hz monitor. On a 60 Hz screen the screen itself only shows 60 new frames a second, so extra frames repeat.</p></details>
+    <details><summary>Which RGB lighting works?</summary><p>MSI motherboards with Mystic Light work by themselves, including the fans and strips on the board's RGB and ARGB headers. Other brands work through the free OpenRGB app. Close MSI Center, iCUE or Armoury Crate first, since two apps controlling the same lights make them flicker.</p></details>
     <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Installed apps, Hexa, Uninstall. Your Windows cursors are restored automatically.</p></details>
   </div>
 </section>
@@ -362,7 +393,7 @@ footer .logo svg{width:26px;height:26px}
     <a class="logo" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><polygon points="19,8 28.5,13.5 28.5,24.5 19,30 9.5,24.5 9.5,13.5" fill="url(#lg)"/><polygon points="19,12.5 24.6,15.75 24.6,22.25 19,25.5 13.4,22.25 13.4,15.75" fill="#10141b"/></svg>HEXA</a>
     <span>All-in-one gaming toolkit for Windows.</span>
     <a href="https://github.com/LonerWWWW/hexa/releases">All versions on GitHub</a>
-    <span style="margin-left:auto">Version 0.4</span>
+    <span style="margin-left:auto">Version 0.5</span>
   </div>
 </footer>
 
@@ -372,7 +403,7 @@ footer .logo svg{width:26px;height:26px}
   const DOWNLOAD_URL = "https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe";
   document.querySelectorAll("a.dl").forEach(a => a.href = DOWNLOAD_URL);
 
-  const tools = [["Crosshair","crosshair"],["Clips","clips"],["Optimize","tweaks"],["Memory cleaner","tweaks"],["Live wallpaper","wallpaper"],["PC specs","specs"],["Cursors","cursors"],["Themes","cursors"],["Security","more"],["VPN","more"]];
+  const tools = [["Crosshair","crosshair"],["Clips","clips"],["Optimize","tweaks"],["Memory cleaner","tweaks"],["Lighting","lighting"],["Live wallpaper","wallpaper"],["PC specs","specs"],["Cursors","cursors"],["Themes","cursors"],["Security","more"],["VPN","more"]];
   document.getElementById("toolList").innerHTML = tools.map(([n, id]) => `<a href="#${id}"><b></b>${n}</a>`).join("");
 
   const levels = [["Low", 10, 98.0], ["Medium", 16, 98.4], ["High", 26, 98.6], ["Ultra", 40, 98.7], ["Max", 60, 98.8]];
