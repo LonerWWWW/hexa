@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hexa gaming toolkit</title>
-<meta name="claude:search" content="Website for Hexa, a free all-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, RGB lighting for fans and motherboard, live wallpapers, safe PC optimization, memory cleaner, PC specs, custom cursors, security and VPN controls. Dark landing page with real app screenshots, feature sections, download button and FAQ. Like a product site for a PC gaming utility.">
+<meta name="claude:search" content="Website for Hexa, a free all-in-one gaming toolkit for Windows: custom crosshair overlay, game clips up to 240 fps, RGB lighting for fans and motherboard, driver update checker, live wallpapers, safe PC optimization, memory cleaner, PC specs, custom cursors, security and VPN controls. Dark landing page with real app screenshots, feature sections, download button and FAQ. Like a product site for a PC gaming utility.">
 <meta name="description" content="Hexa is a free all-in-one gaming toolkit for Windows: crosshair overlay, 240 fps clips, live wallpapers, safe PC optimization and more in one app.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpolygon points='19,8 28.5,13.5 28.5,24.5 19,30 9.5,24.5 9.5,13.5' fill='%2300b3ff'/%3E%3Cpolygon points='19,12.5 24.6,15.75 24.6,22.25 19,25.5 13.4,22.25 13.4,15.75' fill='%230b0e13'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,6 +163,14 @@ footer .logo svg{width:26px;height:26px}
 .strip{width:min(100%,430px);height:10px;border-radius:6px;background:linear-gradient(90deg,#ff2d55,#ffb000,#3dff6e,#00c6ff,#7a5cff,#ff2d55,#ffb000);background-size:200% 100%;animation:slide 3s linear infinite;box-shadow:0 0 22px -4px #7a5cff}
 .rig small{color:var(--muted);font-size:14px}
 @keyframes slide{to{background-position:-200% 0}}
+.drv{display:flex;flex-direction:column;gap:12px;padding:26px;background:#0d1117;border:1px solid var(--line);border-radius:18px}
+.drv h4{margin:0 0 4px;font:700 18px Sora,sans-serif;color:#ffb547}
+.drow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.drow div{flex:1;min-width:0}
+.drow b{display:block;font-size:15px}
+.drow span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.pill{flex:none;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#00c6ff22;color:var(--cyan)}
+.pill.old{background:#ffb54722;color:#ffb547}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero .shot{transform:none}}
 </style>
 </head>
@@ -188,12 +196,12 @@ footer .logo svg{width:26px;height:26px}
   <div class="wrap">
     <div>
       <h1>Your whole gaming setup, in one app.</h1>
-      <p class="lead">Hexa puts a custom crosshair, 240 fps clips, RGB lighting, live wallpapers, safe Windows tweaks and a memory cleaner in one dark, fast app for Windows. Every change can be undone.</p>
+      <p class="lead">Hexa puts a custom crosshair, 240 fps clips, RGB lighting, driver updates, live wallpapers, safe Windows tweaks and a memory cleaner in one dark, fast app for Windows. Every change can be undone.</p>
       <div class="cta">
         <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe">Download for Windows</a>
         <a class="btn" href="#features">See what it does</a>
       </div>
-      <small>Free · Version 0.5 · <span class="dlcount" hidden></span> Windows 10 and 11 (64-bit) · 67 MB</small>
+      <small>Free · Version 0.6 · <span class="dlcount" hidden></span> Windows 10 and 11 (64-bit) · 67 MB</small>
     </div>
     <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/wallpaper.jpg" width="1264" height="761" alt="Hexa's Live wallpaper page: two screens, a library of animated scenes such as Aurora, Starfield, Neon rain and Synthwave, and properties like speed, brightness and colour tint."></div>
   </div>
@@ -337,6 +345,30 @@ footer .logo svg{width:26px;height:26px}
   </div>
 </section>
 
+<section class="band feature" id="drivers">
+  <div class="wrap">
+    <div class="text">
+      <span class="kicker">Drivers</span>
+      <h2>See which drivers are out of date, and fix them safely.</h2>
+      <p>Hexa checks your graphics card, chipset, audio and network drivers and marks each one up to date or out of date, with the reason.</p>
+      <ul class="ticks">
+        <li>NVIDIA cards are checked live against NVIDIA's newest Game Ready driver</li>
+        <li>Driver updates from Windows Update: pick which ones, with a restore point first</li>
+        <li>One click to NVIDIA App, AMD Software or Intel's assistant to update graphics and chipset</li>
+        <li>Finds devices with a missing or broken driver</li>
+        <li>Only Windows Update and the makers' own downloads, never third-party driver sites</li>
+      </ul>
+    </div>
+    <div class="drv" role="img" aria-label="Example Drivers page: 1 out of date, 3 up to date. Graphics card up to date, chipset out of date, audio and network up to date.">
+      <h4>1 out of date · 3 up to date</h4>
+      <div class="drow"><div><b>Graphics card</b><span>GeForce RTX 4060 · newest NVIDIA driver</span></div><em class="pill">✓ Up to date</em></div>
+      <div class="drow"><div><b>Chipset and processor</b><span>AMD chipset driver · over a year old</span></div><em class="pill old">Out of date</em></div>
+      <div class="drow"><div><b>Audio</b><span>Realtek High Definition Audio</span></div><em class="pill">✓ Up to date</em></div>
+      <div class="drow"><div><b>Network</b><span>Realtek PCIe GbE</span></div><em class="pill">✓ Up to date</em></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="more">
   <div class="wrap">
     <h2>And the rest of your toolbox.</h2>
@@ -365,7 +397,7 @@ footer .logo svg{width:26px;height:26px}
     <p class="lead">One installer, no account. Hexa installs just for you, with no admin rights needed, and updates in place.</p>
     <a class="btn main dl" href="https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe" style="min-height:56px;padding:0 34px;font-size:17px">Download HexaSetup.exe</a>
     <div class="req">
-      <span><b>Version</b> 0.5</span>
+      <span><b>Version</b> 0.6</span>
       <span class="dlwrap" hidden><b>Downloads</b> <span class="dlnum"></span></span>
       <span><b>Size</b> 67 MB</span>
       <span><b>Windows</b> 10 or 11, 64-bit</span>
@@ -385,6 +417,7 @@ footer .logo svg{width:26px;height:26px}
     <details><summary>Does clipping slow my games down?</summary><p>Recording runs on your graphics card's video encoder, not the part that draws your game. In our test on an RTX 3050, recording at 240 fps used about 8% of one CPU core.</p></details>
     <details><summary>Will 240 fps clips look smoother?</summary><p>Only on a 144 or 240 Hz monitor. On a 60 Hz screen the screen itself only shows 60 new frames a second, so extra frames repeat.</p></details>
     <details><summary>Which RGB lighting works?</summary><p>MSI motherboards with Mystic Light work by themselves, including the fans and strips on the board's RGB and ARGB headers. Other brands work through the free OpenRGB app. Close MSI Center, iCUE or Armoury Crate first, since two apps controlling the same lights make them flicker.</p></details>
+    <details><summary>Where do driver updates come from?</summary><p>Only from Windows Update and the makers themselves (NVIDIA, AMD, Intel). Hexa never uses third-party driver sites and never flashes your BIOS. It can make a restore point before installing, and Device Manager's Roll Back Driver undoes a single driver.</p></details>
     <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Installed apps, Hexa, Uninstall. Your Windows cursors are restored automatically.</p></details>
   </div>
 </section>
@@ -394,7 +427,7 @@ footer .logo svg{width:26px;height:26px}
     <a class="logo" href="#top"><svg viewBox="0 0 38 38" aria-hidden="true"><polygon points="19,8 28.5,13.5 28.5,24.5 19,30 9.5,24.5 9.5,13.5" fill="url(#lg)"/><polygon points="19,12.5 24.6,15.75 24.6,22.25 19,25.5 13.4,22.25 13.4,15.75" fill="#10141b"/></svg>HEXA</a>
     <span>All-in-one gaming toolkit for Windows.</span>
     <a href="https://github.com/LonerWWWW/hexa/releases">All versions on GitHub</a>
-    <span style="margin-left:auto">Version 0.5</span>
+    <span style="margin-left:auto">Version 0.6</span>
   </div>
 </footer>
 
@@ -404,7 +437,7 @@ footer .logo svg{width:26px;height:26px}
   const DOWNLOAD_URL = "https://github.com/LonerWWWW/hexa/releases/latest/download/HexaSetup.exe";
   document.querySelectorAll("a.dl").forEach(a => a.href = DOWNLOAD_URL);
 
-  const tools = [["Crosshair","crosshair"],["Clips","clips"],["Optimize","tweaks"],["Memory cleaner","tweaks"],["Lighting","lighting"],["Live wallpaper","wallpaper"],["PC specs","specs"],["Cursors","cursors"],["Themes","cursors"],["Security","more"],["VPN","more"]];
+  const tools = [["Crosshair","crosshair"],["Clips","clips"],["Optimize","tweaks"],["Memory cleaner","tweaks"],["Lighting","lighting"],["Drivers","drivers"],["Live wallpaper","wallpaper"],["PC specs","specs"],["Cursors","cursors"],["Themes","cursors"],["Security","more"],["VPN","more"]];
   document.getElementById("toolList").innerHTML = tools.map(([n, id]) => `<a href="#${id}"><b></b>${n}</a>`).join("");
 
   const levels = [["Low", 10, 98.0], ["Medium", 16, 98.4], ["High", 26, 98.6], ["Ultra", 40, 98.7], ["Max", 60, 98.8]];
